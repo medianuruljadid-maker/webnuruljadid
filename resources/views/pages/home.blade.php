@@ -4,12 +4,12 @@
 <div class="max-w-7xl mx-auto px-4 pt-6 space-y-10">
 
     <!-- 1. Hero Section (Inspirasi Gambar 1: Full Rounded Banner dengan Search Capsule) -->
-   <section class="relative rounded-[2.5rem] overflow-hidden bg-cover bg-center h-[480px] shadow-lg flex flex-col justify-between p-8 md:p-14 text-white" 
+   <section class="relative rounded-[2.5rem] overflow-hidden bg-cover bg-center h-[480px] shadow-lg flex flex-col justify-between p-8 md:p-14 text-white"
          style="background-image: linear-gradient(rgba(20, 50, 35, 0.55), rgba(15, 30, 20, 0.75)), url('{{ asset('images/gedung.jpg') }}');">
-        
+
         <div>
             <span class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-xs font-medium tracking-wide uppercase">
-                Selamat Datang di Portal Resmi 
+                Selamat Datang di Portal Resmi
             </span>
             <h2 class="text-3xl md:text-5xl font-extrabold mt-4 leading-tight max-w-2xl">
                 PONDOK PESANTREN NURUL JADID AL ISLAMI
@@ -109,7 +109,7 @@
             <!-- Card 1 -->
             <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                 <div class="rounded-2xl overflow-hidden h-48 bg-slate-100 mb-4">
-                    <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Pengasuh">
+                    <img src="{{ asset('images/santri.jpg') }}" class="w-full h-full object-cover" alt="Pengasuh">
                 </div>
                 <div>
                     <span class="text-[11px] font-semibold text-emerald-700">Tausiyah Harian</span>
@@ -127,7 +127,7 @@
             <!-- Card 2 -->
             <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                 <div class="rounded-2xl overflow-hidden h-48 bg-slate-100 mb-4">
-                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Pengasuh">
+                    <img src="{{ asset('images/wati.jpg') }}" class="w-full h-full object-cover" alt="Pengasuh">
                 </div>
                 <div>
                     <span class="text-[11px] font-semibold text-emerald-700">Akhlak Santri</span>
@@ -145,7 +145,7 @@
             <!-- Card 3 -->
             <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                 <div class="rounded-2xl overflow-hidden h-48 bg-slate-100 mb-4">
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Pengasuh">
+                    <img src="{{ asset('images/.jpg') }}" class="w-full h-full object-cover" alt="Pengasuh">
                 </div>
                 <div>
                     <span class="text-[11px] font-semibold text-emerald-700">Pendidikan Karakter</span>
