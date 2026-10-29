@@ -22,7 +22,7 @@
                 </div>
                 <div>
                     <h1 class="text-sm font-bold text-slate-900 leading-tight">PP.NURUL JADID AL ISLAMI</h1>
-                    <p class="text-[11px] text-slate-500">Mengaji, Mengabdi dan Membentuk Akhlakul Karimah</p>
+                    <p class="text-[11px] text-slate-500">Mengaji, Mengabdi dan Membina Akhlakul Karimah</p>
                 </div>
             </a>
 
@@ -31,6 +31,7 @@
                 <a href="{{ route('home') }}" class="hover:text-emerald-700 transition">Home</a>
                 <a href="{{ route('profil') }}" class="hover:text-emerald-700 transition">Profil</a>
                 <a href="{{ route('psb') }}" class="hover:text-emerald-700 transition">PSB</a>
+                <a href="{{ route('pendidikan') }}" class="hover:text-emerald-700 transition">Pendidikan</a>
                 <a href="{{ route('keislaman') }}" class="hover:text-emerald-700 transition">Keislaman</a>
                 <a href="{{ route('rubrik') }}" class="hover:text-emerald-700 transition">Rubrik</a>
                 <a href="{{ route('pengasuh') }}" class="hover:text-emerald-700 transition">Pengasuh</a>

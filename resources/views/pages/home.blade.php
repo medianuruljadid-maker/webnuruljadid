@@ -27,13 +27,7 @@
             </div>
             <div class="hidden md:block w-[1px] h-8 bg-slate-200"></div>
             <div class="flex-1 px-4 w-full">
-                <span class="block text-[11px] text-slate-400 font-bold uppercase tracking-wider">Kategori Program</span>
-                <select class="w-full text-sm outline-none bg-transparent text-slate-600">
-                    <option>Tahfidzul Quran</option>
-                    <option>Madrasah Diniyah</option>
-                    <option>Perguruan Tinggi</option>
-                </select>
-            </div>
+                            </div>
             <button class="w-full md:w-auto bg-emerald-800 hover:bg-emerald-900 text-white font-medium px-8 py-3 rounded-full text-sm transition">
                 Telusuri
             </button>
@@ -145,7 +139,7 @@
             <!-- Card 3 -->
             <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                 <div class="rounded-2xl overflow-hidden h-48 bg-slate-100 mb-4">
-                    <img src="{{ asset('images/.jpg') }}" class="w-full h-full object-cover" alt="Pengasuh">
+                    <img src="{{ asset('images/leb.jpg') }}" class="w-full h-full object-cover" alt="Pengasuh">
                 </div>
                 <div>
                     <span class="text-[11px] font-semibold text-emerald-700">Pendidikan Karakter</span>
