@@ -7,7 +7,7 @@
             <div class="max-w-2xl">
                 <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-100">
                     <span class="h-2 w-2 rounded-full bg-emerald-300"></span>
-                    Sejarah Singkat
+                    Profil Singkat
                 </span>
                 <h1 class="mt-4 text-3xl md:text-5xl font-extrabold leading-tight">Pondok Pesantren Nurul Jadid Al Islami</h1>
             </div>

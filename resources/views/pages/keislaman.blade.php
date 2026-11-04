@@ -20,10 +20,10 @@
     <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         @php
             $programs = [
-                ['title' => 'Tahfidz Al-Qur’an', 'desc' => 'Membimbing santri menghafal serta menjaga tajwid dan makna ayat.', 'icon' => '📖'],
-                ['title' => 'Kitab Kuning', 'desc' => 'Kajian fiqh, akidah, tasawuf, dan nahwu sharaf secara intensif.', 'icon' => '🕌'],
-                ['title' => 'Kajian Harian', 'desc' => 'Pelatihan ibadah, adab, dan pembinaan akhlak dengan metode praktis.', 'icon' => '🕊️'],
-                ['title' => 'Dakwah Masyarakat', 'desc' => 'Menumbuhkan kepedulian sosial lewat kegiatan syiar dan pengabdian.', 'icon' => '🤝'],
+                ['title' => 'Tahfidz Al-Qur’an', 'desc' => 'Membimbing santri menghafal serta menjaga tajwid dan makna ayat.', 'icon' => ''],
+                ['title' => 'Kitab Kuning', 'desc' => 'Kajian fiqh, akidah, tasawuf, dan nahwu sharaf secara intensif.', 'icon' => ''],
+                ['title' => 'Kajian Harian', 'desc' => 'Pelatihan ibadah, adab, dan pembinaan akhlak dengan metode praktis.', 'icon' => ''],
+                ['title' => 'Dakwah Masyarakat', 'desc' => 'Menumbuhkan kepedulian sosial lewat kegiatan syiar dan pengabdian.', 'icon' => ''],
             ];
         @endphp
 
