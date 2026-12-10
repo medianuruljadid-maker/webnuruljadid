@@ -25,5 +25,4 @@ $_ENV['VIEW_COMPILED_PATH'] = $compiledViews;
 $_SERVER['VIEW_COMPILED_PATH'] = $compiledViews;
 putenv("VIEW_COMPILED_PATH={$compiledViews}");
 
-// Forward Vercel requests to Laravel's index.php
 require __DIR__ . '/../public/index.php';
