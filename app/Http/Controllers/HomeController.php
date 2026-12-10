@@ -3,18 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
-use App\Models\Caregiver;
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        $featuredPost = Post::latest()->first();
-        $recentPosts = Post::latest()->skip(1)->take(5)->get();
-        $caregivers = Caregiver::orderBy('sort_order')->take(4)->get();
-
-        return view('pages.home', compact('featuredPost', 'recentPosts', 'caregivers'));
+        return view('pages.home');
     }
 
     public function psbPage()
