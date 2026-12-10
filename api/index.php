@@ -1,13 +1,14 @@
 <?php
 
-$tmpStorage = '/tmp/storage';
+$tmpBase = '/tmp/laravel';
 $dirs = [
-    $tmpStorage . '/app/public',
-    $tmpStorage . '/framework/cache/data',
-    $tmpStorage . '/framework/sessions',
-    $tmpStorage . '/framework/testing',
-    $tmpStorage . '/framework/views',
-    $tmpStorage . '/logs',
+    $tmpBase . '/bootstrap/cache',
+    $tmpBase . '/storage/app/public',
+    $tmpBase . '/storage/framework/cache/data',
+    $tmpBase . '/storage/framework/sessions',
+    $tmpBase . '/storage/framework/testing',
+    $tmpBase . '/storage/framework/views',
+    $tmpBase . '/storage/logs',
 ];
 
 foreach ($dirs as $dir) {
@@ -16,13 +17,15 @@ foreach ($dirs as $dir) {
     }
 }
 
-$_ENV['APP_STORAGE'] = $tmpStorage;
-$_SERVER['APP_STORAGE'] = $tmpStorage;
-putenv("APP_STORAGE={$tmpStorage}");
+$storagePath = $tmpBase . '/storage';
+$viewsPath = $storagePath . '/framework/views';
 
-$compiledViews = $tmpStorage . '/framework/views';
-$_ENV['VIEW_COMPILED_PATH'] = $compiledViews;
-$_SERVER['VIEW_COMPILED_PATH'] = $compiledViews;
-putenv("VIEW_COMPILED_PATH={$compiledViews}");
+$_ENV['APP_STORAGE'] = $storagePath;
+$_SERVER['APP_STORAGE'] = $storagePath;
+putenv("APP_STORAGE={$storagePath}");
+
+$_ENV['VIEW_COMPILED_PATH'] = $viewsPath;
+$_SERVER['VIEW_COMPILED_PATH'] = $viewsPath;
+putenv("VIEW_COMPILED_PATH={$viewsPath}");
 
 require __DIR__ . '/../public/index.php';
