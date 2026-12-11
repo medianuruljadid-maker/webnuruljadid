@@ -28,12 +28,4 @@ $_ENV['VIEW_COMPILED_PATH'] = $viewsPath;
 $_SERVER['VIEW_COMPILED_PATH'] = $viewsPath;
 putenv("VIEW_COMPILED_PATH={$viewsPath}");
 
-require __DIR__ . '/../vendor/autoload.php';
-
-$app = require_once __DIR__ . '/../bootstrap/app.php';
-
-if (! $app->bound('view')) {
-    $app->register(\Illuminate\View\ViewServiceProvider::class);
-}
-
-$app->handleRequest(\Illuminate\Http\Request::capture());
+require __DIR__ . '/../public/index.php';
