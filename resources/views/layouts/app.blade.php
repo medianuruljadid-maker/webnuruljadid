@@ -28,12 +28,13 @@ x-init="if (darkMode) { document.documentElement.classList.add('dark'); } else {
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f7f9f6; }
+        [x-cloak] { display: none !important; }
     </style>
 </head>
 <body class="bg-[#f7f9f6] dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased flex flex-col min-h-screen transition-colors duration-300">
 
-    <!-- Header / Navbar dengan Tombol Mode Malam & Siang yang Sinkron -->
-    <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800 bg-[#f7f9f6]/95 dark:bg-slate-900/95 backdrop-blur-md">
+    <!-- Header / Navbar dengan Tombol Mode Malam & Menu Mobile -->
+    <header x-data="{ mobileMenuOpen: false, profilOpen: false }" class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800 bg-[#f7f9f6]/95 dark:bg-slate-900/95 backdrop-blur-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="flex items-center gap-3">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-800 text-sm font-bold text-white shadow-sm">
@@ -45,7 +46,8 @@ x-init="if (darkMode) { document.documentElement.classList.add('dark'); } else {
                 </div>
             </a>
 
-            <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
+            <!-- Menu Desktop -->
+            <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300 lg:flex">
                 <a href="{{ route('home') }}" class="transition hover:text-emerald-700 dark:hover:text-emerald-400">Home</a>
 
                 <div class="group relative inline-block">
@@ -74,25 +76,80 @@ x-init="if (darkMode) { document.documentElement.classList.add('dark'); } else {
                 <a href="{{ route('kontak') }}" class="transition hover:text-emerald-700 dark:hover:text-emerald-400">Kontak</a>
             </nav>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3">
                 <!-- Tombol Mode Malam / Siang -->
                 <button @click="toggleTheme()"
                         class="p-2.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-yellow-400 transition hover:scale-105 focus:outline-none shadow-sm cursor-pointer"
                         title="Ubah Mode Tampilan">
-                    <!-- Ikon Matahari (Muncul saat Mode Malam aktif untuk kembali ke siang) -->
-                    <svg x-show="darkMode" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg x-show="darkMode" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
                     </svg>
-                    <!-- Ikon Bulan (Muncul saat Mode Siang aktif untuk beralih ke malam) -->
-                    <svg x-show="!darkMode" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg x-show="!darkMode" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
                     </svg>
                 </button>
 
-                <a href="{{ route('psb') }}" class="hidden rounded-full bg-emerald-900 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-950 sm:inline-block">
+                <a href="{{ route('psb') }}" class="hidden rounded-full bg-emerald-900 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-950 lg:inline-block">
                     Daftar Santri
                 </a>
+
+                <!-- Tombol Hamburger (Hanya Muncul di HP & Tablet) -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen"
+                        type="button"
+                        class="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 focus:outline-none lg:hidden"
+                        aria-label="Buka menu navigasi">
+                    <svg x-show="!mobileMenuOpen" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg x-show="mobileMenuOpen" x-cloak class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
             </div>
+        </div>
+
+        <!-- Panel Menu Mobile -->
+        <div x-show="mobileMenuOpen"
+             x-cloak
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2"
+             class="border-t border-slate-200 dark:border-slate-800 bg-[#f7f9f6] dark:bg-slate-900 px-4 pt-2 pb-5 lg:hidden">
+            <nav class="flex flex-col space-y-1 text-sm font-medium text-slate-700 dark:text-slate-200">
+                <a href="{{ route('home') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Home</a>
+
+                <!-- Dropdown Profil di Mobile -->
+                <div>
+                    <button @click="profilOpen = !profilOpen" type="button" class="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">
+                        <span>Profil</span>
+                        <svg :class="{ 'rotate-180': profilOpen }" class="h-4 w-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="profilOpen" x-cloak class="mt-1 ml-4 flex flex-col space-y-1 border-l-2 border-emerald-700/40 pl-3 text-xs text-slate-600 dark:text-slate-300">
+                        <a href="{{ route('profil') }}" class="rounded-md px-3 py-2 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Profil Pondok</a>
+                        <a href="/profil/visi-misi" class="rounded-md px-3 py-2 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Visi Misi</a>
+                        <a href="/profil/sejarah" class="rounded-md px-3 py-2 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Sejarah</a>
+                        <a href="/profil/nasab" class="rounded-md px-3 py-2 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Nasab</a>
+                        <a href="/profil/sanad-keilmuan" class="rounded-md px-3 py-2 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Sanad Keilmuan</a>
+                    </div>
+                </div>
+
+                <a href="{{ route('psb') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">PSB</a>
+                <a href="{{ route('pendidikan') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Pendidikan</a>
+                <a href="{{ route('keislaman') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Keislaman</a>
+                <a href="{{ route('rubrik') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Rubrik</a>
+                <a href="{{ route('pengasuh') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Pengasuh</a>
+                <a href="{{ route('download') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Download</a>
+                <a href="{{ route('kontak') }}" class="rounded-lg px-3 py-2.5 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-400">Kontak</a>
+
+                <a href="{{ route('psb') }}" class="mt-3 block rounded-full bg-emerald-900 px-5 py-3 text-center text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-950">
+                    Daftar Santri
+                </a>
+            </nav>
         </div>
     </header>
 
